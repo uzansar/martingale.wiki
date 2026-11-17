@@ -1,1 +1,27 @@
-Welcome to the martingale wiki!
+# Martingale Exchange Wiki
+
+Welcome to the **Martingale Exchange** engineering and quantitative research wiki.
+
+**Martingale Exchange** is a high-performance simulated electronic trading exchange, deterministic C++20 matching engine, synthetic market simulation framework, and Python quantitative research platform.
+
+---
+
+## Navigation
+
+- **[Architecture Overview](Architecture-Overview)** — System modules, end-to-end data flow, determinism model, and threading design.
+- **[Engineering Decision Log (ADRs)](Engineering-Decision-Log-%28ADRs%29)** — Architectural trade-offs (fixed-point integer ticks, baseline STL vs. intrusive/pooled LOB, single-threaded determinism).
+- **[Performance and Benchmarking Log](Performance-and-Benchmarking-Log)** — Living record of throughput, latency percentiles (`P50`–`P99.9`, `Max`), memory layout (`sizeof`), and `perf` hardware counter measurements.
+- **[Market Microstructure Research](Market-Microstructure-Research)** — Mathematical definitions and experimental findings across synthetic agent simulations.
+
+---
+
+## 12-Week Roadmap
+
+| Milestone | Timeframe | Focus | Issues |
+| :--- | :--- | :--- | :--- |
+| **Milestone 1** | Weeks 1–2 | Foundation, CMake/Ninja Toolchain, GoogleTest, Core Fixed-Point Types | `#1` – `#5` |
+| **Milestone 2** | Weeks 3–4 | Single-Instrument Order Book & Price-Time Priority Matching Engine | `#6` – `#9` |
+| **Milestone 3** | Weeks 5–6 | Multi-Instrument Routing, Order Gateway, Event Journal & Market Data | `#10` – `#13` |
+| **Milestone 4** | Weeks 7–8 | Google Benchmark, Latency/Hardware Profiling (`perf`), Object Pools & Intrusive Queues | `#14` – `#17` |
+| **Milestone 5** | Weeks 9–10 | Seeded Market Simulator & Quantitative Microstructure Analytics | `#18` – `#21` |
+| **Milestone 6** | Weeks 11–12 | Python (`Polars` + `Plotly`) Research Dashboard, Doxygen & Final Audit | `#22` – `#24` |
