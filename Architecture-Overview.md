@@ -19,13 +19,13 @@ flowchart LR
 
 ## Core Modules
 
-1. **Order Gateway**
-   - Boundary validation layer verifying instrument identifiers, order IDs, quantities (`> 0`), limit prices (`> 0`), and enum validity.
-   - Rejects malformed commands before mutating matching engine state.
-2. **Matching Engine**
+1. **Order Gateway** *(Implemented)*
+   - Boundary validation layer verifying instrument identifiers, order IDs, quantities (`> 0`), limit prices (`> 0`), and enum validity (`RejectReason` diagnostics).
+   - Rejects malformed commands and mismatched cancellation requests without mutating matching engine state or advancing sequence numbers.
+2. **Matching Engine** *(Implemented)*
    - Executes **Limit**, **Market**, and **Cancel** commands under strict **price-time (FIFO)** priority.
    - Single-threaded deterministic core: identical ordered command sequences strictly produce identical trade logs and order book states.
-   - Later extended from single-instrument to multi-instrument routing (`InstrumentId -> OrderBook`).
+   - Multi-instrument routing (`InstrumentId -> OrderBook`) with isolated per-instrument books and global active `OrderId` tracking.
 3. **Order Book**
    - Maintains descending Bid price levels and ascending Ask price levels, FIFO order queues at each level, aggregate level quantities, and an $O(1)$ order lookup registry by `OrderId`.
    - Phase 1 (Milestone 2): Standard STL baseline (`std::map`, `std::list`, `std::unordered_map`) to prioritize correctness.
