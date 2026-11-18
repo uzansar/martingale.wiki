@@ -14,7 +14,17 @@
 
 ## Measurements Log
 
-*No benchmarks executed yet. Measurements will be populated starting in Milestone 1 (struct `sizeof` / alignment verification) and Milestone 4 (Google Benchmark + `perf` baselines vs. pooled/intrusive optimizations).*
+### Milestone 1: Compile-Time Struct Layout & Cache-Line Verification (`static_assert` / GoogleTest)
+
+Verified under both **GCC 15.2.0** and **Clang 21.1.8** (`-std=c++20`):
+
+| Type | `sizeof` | `alignof` | `std::is_trivially_copyable_v` | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| `Side`, `OrderType`, `OrderStatus` | `1 B` | `1 B` | `true` | Backed by `std::uint8_t` instead of default `int` (`4 B`). |
+| `Order` | `48 B` | `8 B` | `true` | Ordered 8B → 4B → 1B; leaves 16B for two 8B prev/next list pointers inside a 64B cache line. |
+| `Trade` | `64 B` | `64 B` | `true` | Explicitly `alignas(64)` (`kCacheLineSize`) to prevent cache-line splits in journals/ring buffers. |
+
+*Throughput (`orders/sec`), latency percentiles (`P50`–`P99.9`, `Max`), and `perf` / `Heaptrack` runtime measurements will be populated starting in Milestone 4.*
 
 ### Planned Metrics Tracked Per Iteration
 
