@@ -25,8 +25,9 @@ This page indexes the major architectural decisions made across the development 
 
 ---
 
-## ADR-003: Single-Threaded Deterministic Core vs. Lock-Based Concurrency (Planned — Milestone 2 & 3)
+## ADR-003: Single-Threaded Deterministic Core vs. Lock-Based Concurrency
 
-- **Status:** Planned
-- **Decision:** Keep the core matching loop single-threaded and deterministic, decoupling I/O, journaling persistence, and Python analytics from the matching critical path. Parallelism across independent instruments will only be explored after single-threaded baselines are profiled.
+- **Status:** Accepted (Milestone 2 — Weeks 3–4)
+- **Source:** [`docs/ADR-003-single-threaded-deterministic-matching.md`](https://github.com/uzansar/martingale/blob/main/docs/ADR-003-single-threaded-deterministic-matching.md)
+- **Decision:** Keep the core matching loop single-threaded and deterministic, executing passive-price fills and IOC Market orders with monotonic `SequenceNumber` and `TradeId` counters, while decoupling I/O, journaling persistence, and Python analytics from the matching critical path. Parallelism across independent instruments will only be explored after single-threaded baselines are profiled.
 - **Rationale:** Lock contention, mutex syscalls, and thread scheduling jitter dominate tail latency (`P99`/`P99.9`) in matching engines and undermine deterministic replay.
