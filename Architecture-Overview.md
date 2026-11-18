@@ -32,10 +32,10 @@ flowchart LR
    - Phase 2 (Milestone 4): Pre-allocated object pools and cache-friendly intrusive/flat structures benchmarked against the STL baseline.
 4. **Trade Management**
    - Emits deterministic execution records containing `TradeId`, `InstrumentId`, execution price (in ticks), execution quantity, buyer/seller `OrderId`s, timestamp, and `SequenceNumber`.
-5. **Event Journal**
-   - Sequentially records accepted input commands and emitted exchange events for deterministic state replay and reproducible debugging.
-6. **Market Data Publisher**
-   - Decoupled outbound feed emitting order lifecycle events, trade prints, L1 Best Bid/Offer (BBO) updates, and L2 depth snapshots off the critical matching path.
+5. **Event Journal** *(Implemented)*
+   - Sequentially records accepted input commands and emitted exchange events (`MTGLJRN1` binary serialization) for deterministic `ReplayEngine` state reconstruction and verification.
+6. **Market Data Publisher** *(Implemented)*
+   - Decoupled outbound feed emitting `OrderAccepted`, `OrderCancelled`, `TradeExecuted`, L1 `BestBidOfferUpdate` deltas, and configurable-depth L2 `OrderBookSnapshot` feeds off the critical matching path.
 7. **Market Simulator & Quantitative Research**
    - Deterministic seeded simulation harness driving Market Makers, Random/Noise traders, Momentum traders, and Institutional Liquidity Takers.
    - Exports datasets for microstructure metrics and interactive visualization in `Polars` + `Plotly`.
