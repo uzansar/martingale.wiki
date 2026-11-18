@@ -16,10 +16,11 @@ This page indexes the major architectural decisions made across the development 
 
 ---
 
-## ADR-002: STL Baseline First vs. Immediate Custom Intrusive Structures (Planned — Milestone 2 & 4)
+## ADR-002: STL Baseline First vs. Immediate Custom Intrusive Structures
 
-- **Status:** Planned
-- **Decision:** Build the initial `OrderBook` using standard C++ containers (`std::map`, `std::list`, `std::unordered_map`) during Milestone 2, verify 100% correctness and determinism, and only introduce pre-allocated object pools and intrusive/flat price-level structures in Milestone 4 backed by Google Benchmark and `perf` measurements.
+- **Status:** Accepted (Milestone 2 — Weeks 3–4)
+- **Source:** [`docs/ADR-002-stl-baseline-order-book.md`](https://github.com/uzansar/martingale/blob/main/docs/ADR-002-stl-baseline-order-book.md)
+- **Decision:** Build the initial `OrderBook` using standard C++ containers (`std::map` for descending Bids / ascending Asks, `std::list` for FIFO `PriceLevel` queues, `std::unordered_map` for $O(1)$ order lookup and eager level cleanup) during Milestone 2, verify 100% correctness and determinism, and only introduce pre-allocated object pools and intrusive/flat price-level structures in Milestone 4 backed by Google Benchmark and `perf` measurements.
 - **Rationale:** Correctness precedes optimization. Having a clean, verified STL reference implementation provides an oracle to validate functional equivalence and measure exact latency/cache-miss gains.
 
 ---
