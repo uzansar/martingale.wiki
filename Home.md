@@ -22,6 +22,6 @@ Welcome to the **Martingale Exchange** engineering and quantitative research wik
 | **Milestone 1** | Weeks 1–2 | Completed | Foundation, CMake/Ninja Toolchain, GoogleTest, Core Fixed-Point Types | `#1` – `#5` |
 | **Milestone 2** | Weeks 3–4 | Completed | Single-Instrument Order Book & Price-Time Priority Matching Engine | `#6` – `#9` |
 | **Milestone 3** | Weeks 5–6 | Completed | Multi-Instrument Routing, Order Gateway, Event Journal & Market Data | `#10` – `#13` |
-| **Milestone 4** | Weeks 7–8 | In Progress (Next) | Google Benchmark, Latency/Hardware Profiling (`perf`), Object Pools & Intrusive Queues | `#14` – `#17` |
-| **Milestone 5** | Weeks 9–10 | Planned | Seeded Market Simulator & Quantitative Microstructure Analytics | `#18` – `#21` |
+| **Milestone 4** | Weeks 7–8 | Completed | Google Benchmark, Latency/Hardware Profiling (`perf`), Object Pools & Intrusive Queues | `#14` – `#17` |
+| **Milestone 5** | Weeks 9–10 | In Progress (Next) | Seeded Market Simulator & Quantitative Microstructure Analytics | `#18` – `#21` |
 | **Milestone 6** | Weeks 11–12 | Planned | Python (`Polars` + `Plotly`) Research Dashboard, Doxygen & Final Audit | `#22` – `#24` |

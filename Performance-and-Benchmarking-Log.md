@@ -39,7 +39,23 @@ Source report: [`docs/benchmark_baseline.md`](https://github.com/uzansar/marting
 - **Callgrind Simulation (`MixedWorkload_10k`):** `26,069,440` instructions, `181,242` D1 misses (`1.6%`), `68,612` LLd misses (`0.6%`), `323,235` branch mispredictions (`8.3%`).
 - **`perf stat` Software Counters:** `449.08 msec` task-clock, `0` context switches, `100,238` minor page faults (WSL2 Hyper-V does not expose host hardware PMU counters).
 
-*Before/after comparisons against the Object Pool (`#16`) and Intrusive/Flat OrderBook (`#17`) will be appended next.*
+### Milestone 4 Optimization Comparison (`ObjectPool` + `FlatOrderBook` — Issues #16 & #17)
+
+Source report: [`docs/benchmark_comparison.md`](https://github.com/uzansar/martingale/blob/main/docs/benchmark_comparison.md)
+
+| Workload | Variant | Throughput | P50 (ns) | P95 (ns) | P99 (ns) | P99.9 (ns) | Max (ns) | Speedup |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Add & Cancel** | STL `OrderBook` | `21.17 M/s` | `57` | `69` | `81` | `91` | `556` | `1.00x` |
+| **Add & Cancel** | `FlatOrderBook` + `ObjectPool` | **`86.71 M/s`** | **`29`** | **`30`** | **`40`** | `123` | **`356`** | **`4.10x`** |
+| **Resting Limits** | STL `MatchingEngine` | `10.56 M/s` | `62` | `121` | `175` | `828` | `1,668` | `1.00x` |
+| **Resting Limits** | `FastMatchingEngine` | **`20.26 M/s`** | **`39`** | **`59`** | **`70`** | **`95`** | **`132`** | **`1.92x`** |
+| **Crossing Limits** | STL `MatchingEngine` | `13.02 M/s` | `77` | `136` | `230` | `857` | `1,237` | `1.00x` |
+| **Crossing Limits** | `FastMatchingEngine` | **`24.26 M/s`** | **`54`** | **`68`** | **`92`** | **`499`** | **`1,019`** | **`1.86x`** |
+| **Mixed 10k Sim** | STL `MatchingEngine` | `7.80 M/s` | `95` | `233` | `801` | `1,789` | `110,160` | `1.00x` |
+| **Mixed 10k Sim** | `FastMatchingEngine` | **`11.90 M/s`** | **`62`** | **`126`** | **`774`** | `2,129` | `117,662` | **`1.53x`** |
+
+- **Callgrind Deltas (`MixedWorkload_10k`):** `-27.0%` instructions (`26.07M` → `19.03M`), `-29.8%` data reads (`6.91M` → `4.85M`), `-28.0%` D1 read misses (`107,846` → `77,652`), `-42.7%` branch mispredictions (`323,235` / `8.3%` → `185,326` / `6.5%`), `-85.8%` indirect branch mispredictions (`43,548` / `11.7%` → `6,175` / `4.4%`).
+- **Heaptrack Insight:** Zero order-node allocations in `FlatOrderBook`; remaining `operator new` calls (`494,209` in `0.28s`) originate from `OrderResult::trades` (`std::vector<Trade>`) creation/resizing in `BasicMatchingEngine`.
 
 ### Planned Metrics Tracked Per Iteration
 
