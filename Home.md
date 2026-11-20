@@ -4,6 +4,8 @@ Welcome to the **Martingale Exchange** engineering and quantitative research wik
 
 **Martingale Exchange** is a high-performance simulated electronic trading exchange, deterministic C++20 matching engine, synthetic market simulation framework, and Python quantitative research platform.
 
+> **Current Project Status:** **5 / 6 Milestones Completed** (`#1`–`#21` closed; `#22`–`#24` open in Milestone 6) · **`62 / 62` GoogleTest suites** passing under GCC 15 (`-O3`) and Clang 21 (`Debug + ASan/UBSan`) · Peak **`86.71 M ops/s`** (`29 ns` P50) on `FlatOrderBook` + `ObjectPool` (**`4.10x`** over STL baseline) and **`24.26 M ops/s`** (`54 ns` P50) on `FastMatchingEngine` crossing limits.
+
 ---
 
 ## Navigation

@@ -57,12 +57,13 @@ Source report: [`docs/benchmark_comparison.md`](https://github.com/uzansar/marti
 - **Callgrind Deltas (`MixedWorkload_10k`):** `-27.0%` instructions (`26.07M` → `19.03M`), `-29.8%` data reads (`6.91M` → `4.85M`), `-28.0%` D1 read misses (`107,846` → `77,652`), `-42.7%` branch mispredictions (`323,235` / `8.3%` → `185,326` / `6.5%`), `-85.8%` indirect branch mispredictions (`43,548` / `11.7%` → `6,175` / `4.4%`).
 - **Heaptrack Insight:** Zero order-node allocations in `FlatOrderBook`; remaining `operator new` calls (`494,209` in `0.28s`) originate from `OrderResult::trades` (`std::vector<Trade>`) creation/resizing in `BasicMatchingEngine`.
 
-### Planned Metrics Tracked Per Iteration
+### Tracked Metrics & Verification Summary
 
 | Metric | Tool | Milestone |
 | :--- | :--- | :--- |
 | Struct sizes & cache-line fit (`sizeof(Order)`, `sizeof(Trade)`) | Compile-time `static_assert` | Milestone 1 |
 | Throughput (`orders/sec`) | Google Benchmark | Milestone 4 |
 | Latency percentiles (`Mean`, `P50`, `P90`, `P95`, `P99`, `P99.9`, `Max`) | Latency histogram harness | Milestone 4 |
-| CPU cycles, IPC, L1/LLC cache misses, branch mispredictions | `perf stat` / `perf record` | Milestone 4 |
-| Hot-path heap allocations & memory footprint | Heaptrack / Valgrind | Milestone 4 |
+| CPU instructions, cache misses, branch mispredictions | Callgrind / `perf stat` | Milestone 4 |
+| Hot-path heap allocations & memory footprint | Heaptrack | Milestone 4 |
+| Deterministic replay, sanitizer cleanliness & simulation metrics (`62 / 62` suites) | GoogleTest + CTest + ASan/UBSan | Milestones 1–5 |
