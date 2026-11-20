@@ -80,3 +80,12 @@ Implemented in `src/run_experiments.cpp` with deterministic baseline `seed = 202
 | 5 | 4,942 | 127,478 | 254,956 | 4.51 | 10.86 | -0.0611 | 12.57 |
 
 - Scaling momentum agents from `0` to `5` induces **endogenous volatility clustering** (**7.0x** surge in realized volatility: **1.55 → 10.86 bps**), **+148% volume expansion** (**51,371 → 127,478 shares**), and **+89.5% wider effective spreads** (**2.38 → 4.51 bps**) from directional adverse selection.
+
+---
+
+## Interactive `Polars` + `Plotly` Research Dashboard (Milestone 6 — Issue #22)
+
+Implemented in the Python 3 research workspace (`python/`):
+- [`python/data_pipeline.py`](https://github.com/uzansar/martingale/blob/main/python/data_pipeline.py) (`MartingaleDataPipeline`): Ingests `sim_steps.csv`, `sim_trades.csv`, `sim_l2_depth.csv`, `experiment_sweeps.csv`, and `benchmarks.json` with `Polars`, computing derived `spread_bps`, `microprice`, `rolling_l1_obi`, `running_vwap`, L2 liquidity distribution, and STL vs. `FlatOrderBook` speedup ratios.
+- [`python/dashboard.py`](https://github.com/uzansar/martingale/blob/main/python/dashboard.py) (`create_dashboard_figure`, `export_dashboard_html`): Generates a 6-panel dark-themed interactive Plotly HTML dashboard (`data/processed/martingale_dashboard.html`).
+- [`python/test_dashboard.py`](https://github.com/uzansar/martingale/blob/main/python/test_dashboard.py): `pytest` verification suite (`4 / 4` passing) validating Polars feature derivation, microstructure invariants, benchmark speedups, and HTML rendering.

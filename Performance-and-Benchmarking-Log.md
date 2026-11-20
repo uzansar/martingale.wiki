@@ -66,4 +66,4 @@ Source report: [`docs/benchmark_comparison.md`](https://github.com/uzansar/marti
 | Latency percentiles (`Mean`, `P50`, `P90`, `P95`, `P99`, `P99.9`, `Max`) | Latency histogram harness | Milestone 4 |
 | CPU instructions, cache misses, branch mispredictions | Callgrind / `perf stat` | Milestone 4 |
 | Hot-path heap allocations & memory footprint | Heaptrack | Milestone 4 |
-| Deterministic replay, sanitizer cleanliness & simulation metrics (`62 / 62` suites) | GoogleTest + CTest + ASan/UBSan | Milestones 1–5 |
+| Deterministic replay, sanitizer cleanliness & 25k-order parity stress audit (`64 / 64` C++ + `4 / 4` `pytest`) | GoogleTest + CTest + ASan/UBSan + pytest | Milestones 1–6 |

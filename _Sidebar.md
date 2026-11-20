@@ -14,4 +14,4 @@
 - [x] **M3:** Gateway, Replay & Market Data (`#10`–`#13`)
 - [x] **M4:** Profiling & `FlatOrderBook` (`#14`–`#17`)
 - [x] **M5:** Market Simulator & Research (`#18`–`#21`)
-- [ ] **M6:** `Polars` + `Plotly` Dashboard & Docs (`#22`–`#24`)
+- [x] **M6:** `Polars` + `Plotly` Dashboard, Doxygen & Audit (`#22`–`#24`)

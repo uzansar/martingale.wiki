@@ -4,7 +4,7 @@ Welcome to the **Martingale Exchange** engineering and quantitative research wik
 
 **Martingale Exchange** is a high-performance simulated electronic trading exchange, deterministic C++20 matching engine, synthetic market simulation framework, and Python quantitative research platform.
 
-> **Current Project Status:** **5 / 6 Milestones Completed** (`#1`–`#21` closed; `#22`–`#24` open in Milestone 6) · **`62 / 62` GoogleTest suites** passing under GCC 15 (`-O3`) and Clang 21 (`Debug + ASan/UBSan`) · Peak **`86.71 M ops/s`** (`29 ns` P50) on `FlatOrderBook` + `ObjectPool` (**`4.10x`** over STL baseline) and **`24.26 M ops/s`** (`54 ns` P50) on `FastMatchingEngine` crossing limits.
+> **Current Project Status:** **6 / 6 Milestones Completed** (`#1`–`#24` closed) · **`64 / 64` GoogleTest suites** passing under GCC 15 (`-O3`) and Clang 21 (`Debug + ASan/UBSan`) · **`4 / 4` `pytest` dashboard checks** passing · Zero-warning **Doxygen 1.15** HTML docs · Peak **`86.71 M ops/s`** (`29 ns` P50) on `FlatOrderBook` + `ObjectPool` (**`4.10x`** over STL baseline).
 
 ---
 
@@ -26,4 +26,4 @@ Welcome to the **Martingale Exchange** engineering and quantitative research wik
 | **Milestone 3** | Weeks 5–6 | Completed | Multi-Instrument Routing, Order Gateway, Event Journal & Market Data | `#10` – `#13` |
 | **Milestone 4** | Weeks 7–8 | Completed | Google Benchmark, Latency/Hardware Profiling (`perf`), Object Pools & Intrusive Queues | `#14` – `#17` |
 | **Milestone 5** | Weeks 9–10 | Completed | Seeded Market Simulator & Quantitative Microstructure Analytics | `#18` – `#21` |
-| **Milestone 6** | Weeks 11–12 | In Progress (Next) | Python (`Polars` + `Plotly`) Research Dashboard, Doxygen & Final Audit | `#22` – `#24` |
+| **Milestone 6** | Weeks 11–12 | Completed | Python (`Polars` + `Plotly`) Research Dashboard, Doxygen, ADRs & Final Stress Audit | `#22` – `#24` |

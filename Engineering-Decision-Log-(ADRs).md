@@ -36,7 +36,7 @@ This page indexes the major architectural decisions made across the development 
 
 ## ADR-004: Binary Sequential Event Journal (`MTGLJRN1`) & Deterministic Replay Engine
 
-- **Status:** Accepted (Milestone 3 — Weeks 5–6)
+- **Status:** Accepted (Milestone 3 — Weeks 5–6; formalized in [`docs/ADR-004-binary-event-journal-and-deterministic-replay.md`](https://github.com/uzansar/martingale/blob/main/docs/ADR-004-binary-event-journal-and-deterministic-replay.md))
 - **Implementation:** `include/martingale/journal/event_journal.hpp`, `include/martingale/market_data/market_data_publisher.hpp`
 - **Decision:** Record every validated input command and outbound execution event in an explicit little-endian binary journal (`MTGLJRN1` magic header) alongside a stateless `ReplayEngine`, and constrain `MarketDataPublisher` via the C++20 `OrderBookLike` concept rather than virtual interfaces on book internals.
 - **Rationale:** Binary round-trip serialization enables fast, exact post-trade crash recovery and state reconstruction checks, while C++20 concepts allow `MarketDataPublisher` to work seamlessly with both STL `OrderBook` and optimized `FlatOrderBook` zero-overhead.
@@ -45,7 +45,7 @@ This page indexes the major architectural decisions made across the development 
 
 ## ADR-005: Pre-Allocated `ObjectPool` & Intrusive `FlatOrderBook` Optimization
 
-- **Status:** Accepted (Milestone 4 — Weeks 7–8)
+- **Status:** Accepted (Milestone 4 — Weeks 7–8; [`docs/ADR-005-object-pool-and-flat-order-book.md`](https://github.com/uzansar/martingale/blob/main/docs/ADR-005-object-pool-and-flat-order-book.md))
 - **Evidence:** [`docs/benchmark_comparison.md`](https://github.com/uzansar/martingale/blob/main/docs/benchmark_comparison.md)
 - **Decision:** Introduce `ObjectPool<IntrusiveOrderNode>` (`64 B` cache-line-aligned intrusive slots) and `FlatOrderBook` (sorted contiguous active price vectors + `direct_lookup_` index table) behind a shared templated `BasicMatchingEngine<BookType>` interface (`MatchingEngine` vs. `FastMatchingEngine`).
 - **Measured Impact (`GCC 15.2 -O3`):** Eliminated per-order `std::list` / `std::map` / `std::unordered_map` heap allocations, achieving **`86.71 M ops/sec`** (`29 ns` P50, **`4.10x` speedup**) on `AddAndCancel`, **`24.26 M ops/sec`** (`54 ns` P50, **`1.86x` speedup**) on Crossing Limits, **`-27.0%`** instructions, **`-42.7%`** branch mispredictions, and **`-85.8%`** indirect branch mispredictions in Callgrind.
@@ -55,7 +55,7 @@ This page indexes the major architectural decisions made across the development 
 
 ## ADR-006: Seeded Event-Driven Market Simulation & Decoupled CSV Analytics Pipeline
 
-- **Status:** Accepted (Milestone 5 — Weeks 9–10)
+- **Status:** Accepted (Milestone 5 — Weeks 9–10; [`docs/ADR-006-seeded-market-simulator-and-decoupled-analytics.md`](https://github.com/uzansar/martingale/blob/main/docs/ADR-006-seeded-market-simulator-and-decoupled-analytics.md))
 - **Implementation:** `include/martingale/simulator/agents.hpp`, `include/martingale/simulator/market_simulator.hpp`, `include/martingale/research/microstructure_metrics.hpp`, `src/run_experiments.cpp`
 - **Decision:** Drive agent-based market experiments synchronously through `OrderGateway` and `MatchingEngine` using an explicit `std::mt19937_64` seed rather than embedding analytics inside matching or runtime code, and export normalized telemetry CSVs (`sim_steps.csv`, `sim_trades.csv`, `sim_l2_depth.csv`, `experiment_sweeps.csv`) computed offline by `MicrostructureAnalyzer`.
 - **Rationale:** Guarantees bit-for-bit reproducible research runs across identical seeds, enforces zero-sum inventory/cash-flow conservation across agents, and keeps downstream Python `Polars`/`Plotly` visualization completely decoupled from the C++20 exchange core.
