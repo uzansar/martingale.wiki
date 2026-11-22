@@ -17,6 +17,13 @@ Welcome to the **Martingale Exchange** engineering and quantitative research wik
 
 ---
 
+## Live Web App & Deployment
+
+- **Interactive Web Simulator (`python/app.py`):** Streamlit + Polars + Plotly interface executing `martingale_experiments --single-run` live on custom seeds, market maker spreads, momentum flows, and institutional parent orders.
+- **Container & Cloud Deployment:** Multi-stage `Dockerfile` paired with `render.yaml` (Render Blueprint free Docker tier, health check `/_stcore/health`, portable to Fly.io, Railway, or Cloud Run).
+
+---
+
 ## 12-Week Roadmap
 
 | Milestone | Timeframe | Status | Focus | Issues |

@@ -42,3 +42,6 @@ flowchart LR
    - `MicrostructureAnalyzer` computes spreads, L1/multi-level OBI, VWAP, realized volatility, trade intensity, liquidity depth distribution, and permanent/temporary impact, exporting clean CSVs via `martingale_experiments` for Milestone 6 `Polars` + `Plotly` research notebooks.
 8. **Performance & Telemetry Harness** *(Implemented — `include/martingale/performance/latency_recorder.hpp`, `benchmarks/bench_matching_engine.cpp`)*
    - Measures throughput (`ops/sec`) and exact nearest-rank tail latencies (`Mean`, `P50`, `P90`, `P95`, `P99`, `P99.9`, `Max`) across Google Benchmark harnesses without perturbing production matching paths.
+9. **Live Web Simulator & Cloud Deployment** *(Implemented — `python/app.py`, `Dockerfile`, `render.yaml`)*
+   - Decoupled **Streamlit** web frontend (`python/app.py`) executing compiled C++20 `martingale_experiments --single-run` simulations per request into isolated temporary directories, parsing CSVs with `Polars`, and rendering interactive `Plotly` charts across Live Simulation, Milestone 5 Parameter Sweeps, and Engine Benchmark tabs.
+   - Multi-stage `Dockerfile` builds native `-O3` C++20 binaries in `ubuntu:24.04` and ships a lightweight `python:3.12-slim` runtime pre-configured for **Render** (`render.yaml`), Fly.io, Railway, or Google Cloud Run.
